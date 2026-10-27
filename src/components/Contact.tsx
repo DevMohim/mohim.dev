@@ -32,6 +32,28 @@ const INITIAL_FORM: FormData = {
   message: '',
 };
 
+const RECIPIENT = 'mohimuddin714@gmail.com';
+
+/** Plain-text body used for the prefilled email and the copy-to-clipboard fallback. */
+function buildEmailBody(data: FormData): string {
+  return [
+    data.message.trim(),
+    '',
+    '————————————',
+    `Name: ${data.name.trim()}`,
+    `Email: ${data.email.trim()}`,
+  ].join('\n');
+}
+
+/** Opens the visitor's own email client, fully addressed and composed — no server, no third party. */
+function buildMailtoLink(data: FormData): string {
+  const subject =
+    data.subject.trim() || `Portfolio enquiry from ${data.name.trim() || 'a visitor'}`;
+  return `mailto:${RECIPIENT}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(buildEmailBody(data))}`;
+}
+
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -76,11 +98,14 @@ export const ContactSection: React.FC = () => {
     setFormError(null);
     setIsSubmitting(true);
 
-    // Simulate network delay for real-world feel
-    setTimeout(() => {
+    // Hand the message to the visitor's email client, prefilled and addressed to me.
+    // Nothing is stored on this site — the visitor presses "Send" in their own mail app.
+    window.location.href = buildMailtoLink(formData);
+
+    window.setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-    }, 1100);
+    }, 500);
   };
 
   const handleReset = () => {
@@ -374,43 +399,62 @@ export const ContactSection: React.FC = () => {
             <div className="relative rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/50 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-8 md:p-10 shadow-xl dark:shadow-2xl transition-all duration-300">
               
               {isSubmitted ? (
-                /* Success State Feedback Simulation */
+                /* Email-draft confirmation with honest fallbacks */
                 <div className="py-8 sm:py-12 text-center animate-in fade-in zoom-in-95 duration-300">
                   <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center mb-5 shadow-[0_0_30px_rgba(16,185,129,0.25)]">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
 
                   <span className="inline-block px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-[#8B5CF6] text-xs font-semibold uppercase tracking-wider mb-2">
-                    Message Delivered
+                    Email Draft Ready
                   </span>
 
                   <h3 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-[#FAFAFA] mb-3">
-                    Thank You, {formData.name || 'Friend'}!
+                    One More Step, {formData.name || 'Friend'}!
                   </h3>
 
                   <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
-                    Your message has been received successfully. I&apos;ll review your note and respond back to{' '}
-                    <span className="text-indigo-600 dark:text-indigo-400 font-medium">{formData.email}</span> within 24 hours.
+                    Your email app should have opened with a message addressed to{' '}
+                    <span className="text-indigo-600 dark:text-indigo-400 font-medium">
+                      {RECIPIENT}
+                    </span>{' '}
+                    — press <span className="font-medium text-zinc-800 dark:text-zinc-200">Send</span>{' '}
+                    there and it lands straight in my inbox. If it didn&apos;t open, use an option below.
                   </p>
 
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={buildMailtoLink(formData)}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white text-sm font-medium transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.35)] cursor-pointer"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Reopen Email Draft</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(buildEmailBody(formData), 'body')}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80 text-sm font-medium transition-all cursor-pointer hover:border-zinc-300 dark:hover:border-zinc-600 shadow-xs"
+                    >
+                      {copiedKey === 'body' ? (
+                        <>
+                          <Check className="w-4 h-4 text-emerald-500" />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4" />
+                          <span>Copy Message</span>
+                        </>
+                      )}
+                    </button>
                     <button
                       type="button"
                       onClick={handleReset}
                       className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-zinc-800/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/80 text-sm font-medium transition-all cursor-pointer hover:border-zinc-300 dark:hover:border-zinc-600 shadow-xs"
                     >
                       <RotateCcw className="w-4 h-4" />
-                      <span>Send Another Message</span>
+                      <span>Write Another</span>
                     </button>
-                    <a
-                      href="https://wa.me/8801793075097"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white text-sm font-medium transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.35)] cursor-pointer"
-                    >
-                      <MessageSquare className="w-4 h-4" />
-                      <span>Chat on WhatsApp</span>
-                    </a>
                   </div>
                 </div>
               ) : (
@@ -421,7 +465,8 @@ export const ContactSection: React.FC = () => {
                       Send a Direct Message
                     </h3>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                      Fill out the form below and I&apos;ll get back to you as soon as possible.
+                      Fill out the form below — it opens in your email app, prefilled and
+                      addressed to me.
                     </p>
                   </div>
 
@@ -543,7 +588,7 @@ export const ContactSection: React.FC = () => {
 
                   {/* Privacy / Security Notice */}
                   <p className="text-[11px] text-zinc-500 text-center pt-2">
-                    🔒 No spam ever. Your information is kept completely confidential and used solely to reply.
+                    🔒 Opens in your own email app — nothing is stored or sent from this site.
                   </p>
                 </form>
               )}

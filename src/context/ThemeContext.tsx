@@ -1,6 +1,12 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useSyncExternalStore,
+} from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -9,6 +15,40 @@ interface ThemeContextType {
   toggleTheme: () => void;
   setTheme: (theme: Theme) => void;
   mounted: boolean;
+}
+
+const STORAGE_KEY = 'portfolio-theme';
+const THEME_CHANGE_EVENT = 'portfolio-theme-change';
+
+/* No-op subscribe for the mounted probe (client-only value). */
+const emptySubscribe = () => () => {};
+
+/** Reads the authoritative theme: the class applied to <html> (set pre-hydration by the inline script). */
+function getThemeSnapshot(): Theme {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
+/** Server render always assumes the default theme; hydration then re-checks without mismatch. */
+function getServerThemeSnapshot(): Theme {
+  return 'dark';
+}
+
+/**
+ * Theme lives outside React (localStorage + <html> class), so it is exposed as an
+ * external store instead of being synchronised inside an effect.
+ */
+function subscribe(onStoreChange: () => void): () => void {
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) onStoreChange();
+  };
+
+  window.addEventListener('storage', handleStorage);
+  window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener('storage', handleStorage);
+    window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
+  };
 }
 
 const ThemeContext = createContext<ThemeContextType>({
@@ -21,49 +61,37 @@ const ThemeContext = createContext<ThemeContextType>({
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [theme, setThemeState] = useState<Theme>('dark');
-  const [mounted, setMounted] = useState(false);
+  const theme = useSyncExternalStore(
+    subscribe,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
-  useEffect(() => {
-    // Check initial preference from localStorage or document class
-    const savedTheme = localStorage.getItem('portfolio-theme') as Theme | null;
-    const initialTheme: Theme =
-      savedTheme === 'light' || savedTheme === 'dark'
-        ? savedTheme
-        : document.documentElement.classList.contains('dark')
-        ? 'dark'
-        : 'dark'; // Default to dark for this portfolio
+  const setTheme = useCallback((newTheme: Theme) => {
+    document.documentElement.classList.toggle('dark', newTheme === 'dark');
 
-    setThemeState(initialTheme);
-    if (initialTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    try {
+      localStorage.setItem(STORAGE_KEY, newTheme);
+    } catch {
+      // Storage can be unavailable (private mode) — the class toggle still applies.
     }
-    setMounted(true);
+
+    // Notify subscribers in this tab (other tabs are notified via the `storage` event).
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   }, []);
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    try {
-      localStorage.setItem('portfolio-theme', newTheme);
-    } catch (_) {}
+  const toggleTheme = useCallback(() => {
+    setTheme(getThemeSnapshot() === 'dark' ? 'light' : 'dark');
+  }, [setTheme]);
 
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  };
-
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
+  const value = useMemo(
+    () => ({ theme, toggleTheme, setTheme, mounted }),
+    [theme, toggleTheme, setTheme, mounted]
+  );
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme, mounted }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 };
 

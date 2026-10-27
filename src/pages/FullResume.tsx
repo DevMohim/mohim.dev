@@ -1,15 +1,11 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
   Download,
   GraduationCap,
   Briefcase,
-  Code2,
-  Atom,
-  Palette,
   CheckCircle2,
   Mail,
   MapPin,
@@ -30,7 +26,7 @@ export default function FullResume() {
       {/* Navigation & Actions Bar */}
       <div className="max-w-4xl mx-auto mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">
         <Link
-          href="/#resume"
+          href="/"
           className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -50,7 +46,7 @@ export default function FullResume() {
           <a
             href="/resume.pdf"
             download="Muhammad_Mohiuddin_Biswas_Resume.pdf"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-xs font-semibold text-white hover:opacity-95 shadow-md shadow-indigo-950/40 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-xs font-semibold text-white hover:opacity-95 shadow-md shadow-indigo-950/40 transition-all cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>
@@ -60,7 +56,6 @@ export default function FullResume() {
 
       {/* Main Resume Paper Card */}
       <div className="max-w-4xl mx-auto bg-white/90 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-8 sm:p-12 shadow-2xl backdrop-blur-md relative overflow-hidden print:bg-white print:text-black print:border-none print:p-0 print:shadow-none">
-        
         {/* Subtle Ambient Radial Glow */}
         <div
           className="absolute -top-32 -right-32 w-80 h-80 bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none print:hidden"
@@ -79,7 +74,8 @@ export default function FullResume() {
                 Muhammad Mohiuddin Biswas
               </h1>
               <p className="text-base text-zinc-600 dark:text-zinc-400 mt-1">
-                Specialized in Next.js, React 19, TypeScript, Node.js &amp; Modern UI/UX Architecture
+                Specialized in Next.js, React 19, TypeScript, Node.js &amp;
+                Modern UI/UX Architecture
               </p>
             </div>
 
@@ -90,11 +86,11 @@ export default function FullResume() {
               </div>
               <div className="flex items-center gap-2 sm:justify-end">
                 <Mail className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                <span>mohiuddin.dev@example.com</span>
+                <span>mohimuddin714@gmail.com</span>
               </div>
               <div className="flex items-center gap-2 sm:justify-end">
                 <Globe className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
-                <span>portfolio.mohiuddin.dev</span>
+                <span>https://mohim-dev.vercel.app/</span>
               </div>
             </div>
           </div>
@@ -107,7 +103,12 @@ export default function FullResume() {
             Professional Summary
           </h2>
           <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-            Analytical and solutions-driven Full-Stack Developer with a rigorous scientific background (B.Sc in Physics, 2023). Combines mathematical problem-solving, structured logic, and modern software engineering to architect performant, scalable, and intuitive web applications using Next.js (App Router), React 19, TypeScript, Node.js, Better Auth, and Tailwind CSS.
+            Analytical and solutions-driven Full-Stack Developer with a rigorous
+            scientific background (B.Sc in Physics, 2023). Combines mathematical
+            problem-solving, structured logic, and modern software engineering
+            to architect performant, scalable, and intuitive web applications
+            using Next.js (App Router), React 19, TypeScript, Node.js, Better
+            Auth, and Tailwind CSS.
           </p>
         </section>
 
@@ -119,27 +120,40 @@ export default function FullResume() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800/80">
-              <strong className="text-zinc-900 dark:text-zinc-200 block mb-1.5 text-sm">Frontend Engineering</strong>
+              <strong className="text-zinc-900 dark:text-zinc-200 block mb-1.5 text-sm">
+                Frontend Engineering
+              </strong>
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                React 19, Next.js 16 (App Router, Server Actions, SSR/SSG), TypeScript, JavaScript (ES6+), Tailwind CSS v4, HTML5/CSS3, Responsive UI.
+                React 19, Next.js 16 (App Router, Server Actions, SSR/SSG),
+                TypeScript, JavaScript (ES6+), Tailwind CSS v4, HTML5/CSS3,
+                Responsive UI.
               </p>
             </div>
             <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800/80">
-              <strong className="text-zinc-900 dark:text-zinc-200 block mb-1.5 text-sm">Backend &amp; Database</strong>
+              <strong className="text-zinc-900 dark:text-zinc-200 block mb-1.5 text-sm">
+                Backend &amp; Database
+              </strong>
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Node.js, Express, Better Auth, OAuth, JWT, RESTful API Design, MongoDB, Mongoose, Route Protection &amp; Middleware.
+                Node.js, Express, Better Auth, OAuth, JWT, RESTful API Design,
+                MongoDB, Mongoose, Route Protection &amp; Middleware.
               </p>
             </div>
             <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800/80">
-              <strong className="text-zinc-900 dark:text-zinc-200 block mb-1.5 text-sm">Visual Design &amp; UI/UX</strong>
+              <strong className="text-zinc-900 dark:text-zinc-200 block mb-1.5 text-sm">
+                Visual Design &amp; UI/UX
+              </strong>
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Figma, Wireframing, Component Design Systems, Logo Design, Brand Identity, Vector Graphics, Micro-Interactions.
+                Figma, Wireframing, Component Design Systems, Logo Design, Brand
+                Identity, Vector Graphics, Micro-Interactions.
               </p>
             </div>
             <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800/80">
-              <strong className="text-zinc-900 dark:text-zinc-200 block mb-1.5 text-sm">DevOps &amp; Workflow</strong>
+              <strong className="text-zinc-900 dark:text-zinc-200 block mb-1.5 text-sm">
+                DevOps &amp; Workflow
+              </strong>
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                Git, GitHub, Vercel CI/CD, NPM, Postman, Turbopack, VS Code, Agile Pair Programming.
+                Git, GitHub, Vercel CI/CD, NPM, Postman, Turbopack, VS Code,
+                Agile Pair Programming.
               </p>
             </div>
           </div>
@@ -155,43 +169,72 @@ export default function FullResume() {
           <div className="space-y-6">
             <div className="border-l-2 border-indigo-500/40 pl-4 py-0.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-base font-bold text-zinc-900 dark:text-white">Full-Stack Web Development Projects</h3>
-                <span className="text-xs font-mono text-zinc-500">2023 – Present</span>
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+                  Full-Stack Web Development Projects
+                </h3>
+                <span className="text-xs font-mono text-zinc-500">
+                  2023 – Present
+                </span>
               </div>
-              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-2">Independent Project Engineering</p>
+              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+                Independent Project Engineering
+              </p>
               <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed mb-3">
-                Architected and deployed full-stack web applications with modern tech stacks:
+                Architected and deployed full-stack web applications with modern
+                tech stacks:
               </p>
               <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5CF6] flex-shrink-0 mt-0.5" />
-                  <span><strong>Bangla-News-24:</strong> Next.js content publication platform with category filtering, search, and dynamic routing.</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5CF6] shrink-0 mt-0.5" />
+                  <span>
+                    <strong>Bangla-News-24:</strong> Next.js content publication
+                    platform with category filtering, search, and dynamic
+                    routing.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5CF6] flex-shrink-0 mt-0.5" />
-                  <span><strong>FitLog:</strong> Health and fitness activity tracker with authenticated dashboards and visual metric charts.</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5CF6] shrink-0 mt-0.5" />
+                  <span>
+                    <strong>FitLog:</strong> Health and fitness activity tracker
+                    with authenticated dashboards and visual metric charts.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5CF6] flex-shrink-0 mt-0.5" />
-                  <span><strong>Bazar-Dor:</strong> Daily market commodity price aggregator with real-time tracking and database queries.</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#8B5CF6] shrink-0 mt-0.5" />
+                  <span>
+                    <strong>Bazar-Dor:</strong> Daily market commodity price
+                    aggregator with real-time tracking and database queries.
+                  </span>
                 </li>
               </ul>
             </div>
 
             <div className="border-l-2 border-purple-500/40 pl-4 py-0.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-base font-bold text-zinc-900 dark:text-white">Visual Design &amp; Brand Identity</h3>
-                <span className="text-xs font-mono text-zinc-500">2023 – Present</span>
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+                  Visual Design &amp; Brand Identity
+                </h3>
+                <span className="text-xs font-mono text-zinc-500">
+                  2023 – Present
+                </span>
               </div>
-              <p className="text-xs font-semibold text-purple-600 dark:text-purple-400 mb-2">UI/UX &amp; Creative Assets</p>
+              <p className="text-xs font-semibold text-purple-600 dark:text-purple-400 mb-2">
+                UI/UX &amp; Creative Assets
+              </p>
               <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A855F7] flex-shrink-0 mt-0.5" />
-                  <span>Designed high-fidelity user interface wireframes and interactive design systems in Figma.</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A855F7] shrink-0 mt-0.5" />
+                  <span>
+                    Designed high-fidelity user interface wireframes and
+                    interactive design systems in Figma.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A855F7] flex-shrink-0 mt-0.5" />
-                  <span>Formulated cohesive branding guidelines, custom vector logos, and modern dark-mode palettes.</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#A855F7] shrink-0 mt-0.5" />
+                  <span>
+                    Formulated cohesive branding guidelines, custom vector
+                    logos, and modern dark-mode palettes.
+                  </span>
                 </li>
               </ul>
             </div>
@@ -208,28 +251,45 @@ export default function FullResume() {
           <div className="space-y-6">
             <div className="border-l-2 border-indigo-500/40 pl-4 py-0.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-base font-bold text-zinc-900 dark:text-white">B.Sc in Physics</h3>
-                <span className="text-xs font-mono text-zinc-500">Graduated 2023</span>
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+                  B.Sc in Physics
+                </h3>
+                <span className="text-xs font-mono text-zinc-500">
+                  Graduated 2023
+                </span>
               </div>
-              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-2">National University</p>
+              <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-2">
+                National University
+              </p>
               <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Highlights analytical thinking, mathematical problem-solving, and first-principles logic building. Specialized in quantitative modeling, systematic debugging of complex physical systems, and analytical research methodologies.
+                Highlights analytical thinking, mathematical problem-solving,
+                and first-principles logic building. Specialized in quantitative
+                modeling, systematic debugging of complex physical systems, and
+                analytical research methodologies.
               </p>
             </div>
 
             <div className="border-l-2 border-purple-500/40 pl-4 py-0.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-base font-bold text-zinc-900 dark:text-white">Full-Stack &amp; Modern Web Engineering</h3>
-                <span className="text-xs font-mono text-zinc-500">2023 – Present</span>
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white">
+                  Full-Stack &amp; Modern Web Engineering
+                </h3>
+                <span className="text-xs font-mono text-zinc-500">
+                  2023 – Present
+                </span>
               </div>
-              <p className="text-xs font-semibold text-purple-600 dark:text-purple-400 mb-2">Self-Directed &amp; Professional Mastery</p>
+              <p className="text-xs font-semibold text-purple-600 dark:text-purple-400 mb-2">
+                Self-Directed &amp; Professional Mastery
+              </p>
               <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
-                Intensive self-directed curriculum covering React, Next.js (App Router), Node.js, Better Auth, and modern Tailwind CSS. Successfully engineered and deployed full-scale web applications.
+                Intensive self-directed curriculum covering React, Next.js (App
+                Router), Node.js, Better Auth, and modern Tailwind CSS.
+                Successfully engineered and deployed full-scale web
+                applications.
               </p>
             </div>
           </div>
         </section>
-
       </div>
     </div>
   );

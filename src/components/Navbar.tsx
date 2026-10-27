@@ -108,7 +108,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full transition-all duration-300 print:hidden ${
         isScrolled
           ? 'bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/60 shadow-lg shadow-black/5 dark:shadow-black/20'
           : 'bg-white/60 dark:bg-zinc-950/60 backdrop-blur-md border-b border-zinc-200/50 dark:border-zinc-800/40'

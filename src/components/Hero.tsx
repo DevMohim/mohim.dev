@@ -70,11 +70,11 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100vh-80px)] flex items-center justify-center py-8 md:py-12 lg:py-16 overflow-hidden bg-zinc-50 dark:bg-zinc-950 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/60 via-zinc-50 to-zinc-50 dark:from-indigo-950/30 dark:via-zinc-950 dark:to-zinc-950"
+      className="relative min-h-[calc(100vh-80px)] flex items-center justify-center py-8 md:py-12 lg:py-16 overflow-hidden bg-zinc-50 dark:bg-zinc-950 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-indigo-100/60 via-zinc-50 to-zinc-50 dark:from-indigo-950/30 dark:via-zinc-950 dark:to-zinc-950"
     >
       {/* Ambient background glowing orbs */}
       <div
-        className="absolute top-10 left-1/2 -translate-x-1/2 w-[620px] h-[400px] bg-gradient-to-tr from-indigo-500/15 dark:from-indigo-600/20 via-purple-500/10 dark:via-purple-600/15 to-transparent rounded-full blur-[140px] pointer-events-none"
+        className="absolute top-10 left-1/2 -translate-x-1/2 w-155 h-100 bg-linear-to-tr from-indigo-500/15 dark:from-indigo-600/20 via-purple-500/10 dark:via-purple-600/15 to-transparent rounded-full blur-[140px] pointer-events-none"
         aria-hidden="true"
       />
       <div
@@ -84,10 +84,8 @@ const HeroSection = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
           {/* Left Column: Text & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            
             {/* Status Pill Badge */}
             <div className="self-start inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm font-medium backdrop-blur-md shadow-sm mb-4 transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700">
               <span className="relative flex h-2.5 w-2.5">
@@ -103,20 +101,23 @@ const HeroSection = () => {
             </h1>
 
             {/* Animated Role Text with Typewriter Effect */}
-            <div className="text-xl sm:text-2xl lg:text-3xl font-medium text-zinc-700 dark:text-zinc-300 mb-4 flex items-center flex-wrap gap-2 min-h-[40px]">
+            <div className="text-xl sm:text-2xl lg:text-3xl font-medium text-zinc-700 dark:text-zinc-300 mb-4 flex items-center flex-wrap gap-2 min-h-10">
               <span className="text-zinc-500 dark:text-zinc-400">I am a</span>
-              <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] bg-clip-text text-transparent font-bold">
+              <span className="bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] bg-clip-text text-transparent font-bold">
                 {displayedText}
               </span>
               <span
-                className="inline-block w-[3px] h-6 sm:h-8 bg-[#6366F1] animate-pulse ml-0.5 rounded-sm"
+                className="inline-block w-0.75 h-6 sm:h-8 bg-[#6366F1] animate-pulse ml-0.5 rounded-sm"
                 aria-hidden="true"
               />
             </div>
 
             {/* Headline / Brief Intro */}
             <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-6">
-              Crafting high-performance, pixel-perfect web applications with modern technologies like React, Next.js, and Tailwind CSS. Bridging the gap between design aesthetic and robust full-stack functionality.
+              Crafting high-performance, pixel-perfect web applications with
+              modern technologies like React, Next.js, and Tailwind CSS.
+              Bridging the gap between design aesthetic and robust full-stack
+              functionality.
             </p>
 
             {/* CTA Buttons */}
@@ -125,7 +126,7 @@ const HeroSection = () => {
               <a
                 href="/resume.pdf"
                 download="Muhammad_Mohiuddin_Biswas_Resume.pdf"
-                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white font-medium rounded-full px-6 py-3.5 hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] active:scale-95 transition-all duration-300 group cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white font-medium rounded-full px-6 py-3.5 hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] active:scale-95 transition-all duration-300 group cursor-pointer"
               >
                 <span>Download Resume</span>
                 <svg
@@ -180,7 +181,12 @@ const HeroSection = () => {
                 className="w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/70 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-indigo-500/50 hover:text-[#6366F1] text-zinc-600 dark:text-zinc-400 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 aria-label="GitHub Profile"
               >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg
+                  className="w-5 h-5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
                   <path
                     fillRule="evenodd"
                     clipRule="evenodd"
@@ -191,13 +197,18 @@ const HeroSection = () => {
 
               {/* LinkedIn */}
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/mohiuddinn701/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/70 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:border-indigo-500/50 hover:text-[#6366F1] text-zinc-600 dark:text-zinc-400 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 aria-label="LinkedIn Profile"
               >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <svg
+                  className="w-5 h-5"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                 </svg>
               </a>
@@ -229,20 +240,18 @@ const HeroSection = () => {
 
           {/* Right Column: Profile Image Showcase */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative group max-w-[340px] sm:max-w-[390px] w-full">
-              
+            <div className="relative group max-w-85 sm:max-w-97.5 w-full">
               {/* Glowing Aura Background */}
               <div
-                className="absolute -inset-2 bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] rounded-3xl blur-2xl opacity-30 dark:opacity-40 group-hover:opacity-60 dark:group-hover:opacity-70 transition-opacity duration-500"
+                className="absolute -inset-2 bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] rounded-3xl blur-2xl opacity-30 dark:opacity-40 group-hover:opacity-60 dark:group-hover:opacity-70 transition-opacity duration-500"
                 aria-hidden="true"
               />
 
               {/* Floating Container */}
               <div className="relative animate-float transition-transform duration-500 group-hover:scale-[1.02]">
-                
                 {/* Gradient Border Frame */}
-                <div className="p-1 rounded-2xl bg-gradient-to-b from-[#6366F1] via-[#8B5CF6]/50 to-transparent shadow-[0_0_50px_rgba(99,102,241,0.25)]">
-                  <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-zinc-100 dark:bg-zinc-900">
+                <div className="p-1 rounded-2xl bg-linear-to-b from-[#6366F1] via-[#8B5CF6]/50 to-transparent shadow-[0_0_50px_rgba(99,102,241,0.25)]">
+                  <div className="relative rounded-2xl overflow-hidden aspect-4/5 bg-zinc-100 dark:bg-zinc-900">
                     <Image
                       src={heroImg}
                       alt="Muhammad Mohiuddin Biswas"
@@ -264,11 +273,9 @@ const HeroSection = () => {
                   <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400 animate-pulse" />
                   <span>Full-Stack</span>
                 </div>
-
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

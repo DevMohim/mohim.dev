@@ -52,34 +52,37 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative bg-zinc-50 dark:bg-[#09090B] border-t border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 overflow-hidden">
+    <footer className="relative bg-zinc-50 dark:bg-[#09090B] border-t border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 overflow-hidden print:hidden">
       {/* Ambient background glow */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-24 bg-gradient-to-r from-indigo-500/10 dark:from-indigo-600/5 via-purple-500/10 dark:via-purple-600/10 to-indigo-500/10 dark:to-indigo-600/5 blur-3xl pointer-events-none"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-24 bg-linear-to-r from-indigo-500/10 dark:from-indigo-600/5 via-purple-500/10 dark:via-purple-600/10 to-indigo-500/10 dark:to-indigo-600/5 blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        
         {/* Top Row (Flex Container - Between Layout) */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-zinc-200 dark:border-zinc-800/80">
-          
           {/* Left Side: Brand Logo & Tagline */}
           <div className="max-w-md">
             <a
               href="#hero"
-              onClick={(e) => handleScrollTo(e, '#hero')}
+              onClick={(e) => handleScrollTo(e, "#hero")}
               className="group inline-flex items-center text-2xl font-bold font-mono tracking-tight mb-3 transition-transform duration-200 hover:scale-105"
               aria-label="Mohim - Portfolio Home"
             >
-              <span className="text-zinc-400 dark:text-zinc-500 group-hover:text-[#6366F1] transition-colors">&lt;</span>
-              <span className="bg-gradient-to-r from-[#6366F1] to-[#A855F7] bg-clip-text text-transparent">
+              <span className="text-zinc-400 dark:text-zinc-500 group-hover:text-[#6366F1] transition-colors">
+                &lt;
+              </span>
+              <span className="bg-linear-to-r from-[#6366F1] to-[#A855F7] bg-clip-text text-transparent">
                 Mohim
               </span>
-              <span className="text-zinc-400 dark:text-zinc-500 group-hover:text-[#A855F7] transition-colors">/&gt;</span>
+              <span className="text-zinc-400 dark:text-zinc-500 group-hover:text-[#A855F7] transition-colors">
+                /&gt;
+              </span>
             </a>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Building modern, full-stack web applications with precision and passion.
+              Building modern, full-stack web applications with precision and
+              passion.
             </p>
           </div>
 
@@ -110,7 +113,7 @@ export const Footer: React.FC = () => {
 
             {/* LinkedIn */}
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/mohiuddinn701/"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-300 hover:border-[#8B5CF6]/60 hover:shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:-translate-y-0.5 shadow-2xs"
@@ -139,7 +142,7 @@ export const Footer: React.FC = () => {
 
             {/* Twitter / X */}
             <a
-              href="https://twitter.com"
+              href="https://x.com/mohimuddin007"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all duration-300 hover:border-[#8B5CF6]/60 hover:shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:-translate-y-0.5 shadow-2xs"
@@ -156,7 +159,6 @@ export const Footer: React.FC = () => {
               <span className="sr-only">Twitter / X</span>
             </a>
           </div>
-
         </div>
 
         {/* Navigation Links Recap (Horizontal Minimal List) */}
@@ -178,19 +180,21 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Row (Copyright & Credits + Back to Top) */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          
           {/* Copyright & Tech Stack Credits */}
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 text-center sm:text-left">
-            &copy; 2026{' '}
-            <span className="text-zinc-900 dark:text-[#FAFAFA] font-medium">Muhammad Mohiuddin Biswas</span>.
-            {' '}Built with{' '}
+            &copy; 2026{" "}
+            <span className="text-zinc-900 dark:text-[#FAFAFA] font-medium">
+              Muhammad Mohiuddin Biswas
+            </span>
+            . Built with{" "}
             <span className="text-[#6366F1] font-medium hover:text-[#8B5CF6] transition-colors">
               Next.js
-            </span>
-            {' '}&amp;{' '}
+            </span>{" "}
+            &amp;{" "}
             <span className="text-[#8B5CF6] font-medium hover:text-[#A855F7] transition-colors">
               Tailwind CSS
-            </span>.
+            </span>
+            .
           </p>
 
           {/* Subtle "Back to Top" Button */}
@@ -205,9 +209,7 @@ export const Footer: React.FC = () => {
               <ArrowUp className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
             </div>
           </button>
-
         </div>
-
       </div>
     </footer>
   );

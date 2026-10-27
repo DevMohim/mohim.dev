@@ -35,3 +35,62 @@ footer {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 250ms;
 }
+
+/* ---------------------------------------------------------------
+   Resume print styles (/FullResume)
+   The document must print as a clean, light, ink-friendly sheet
+   even when the site is in dark mode (background graphics off).
+   --------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background-color: #fff !important;
+    color: #18181b !important;
+  }
+
+  /* Neutralise dark-mode colours inside the resume sheet */
+  .resume-doc,
+  .resume-doc * {
+    background-color: transparent !important;
+    border-color: #d4d4d8 !important;
+    color: #18181b !important;
+    box-shadow: none !important;
+  }
+
+  /* Opt-in accents that stay legible on paper */
+  .resume-doc .resume-accent {
+    color: #4338ca !important;
+    border-color: #4338ca !important;
+  }
+
+  .resume-doc .resume-muted {
+    color: #52525b !important;
+  }
+
+  .resume-doc .resume-rule {
+    border-color: #a1a1aa !important;
+  }
+
+  .resume-doc .resume-rule-strong {
+    border-color: #3f3f46 !important;
+  }
+
+  .resume-doc li::marker {
+    color: #a1a1aa;
+  }
+
+  /* Pagination hygiene: keep records intact, never orphan a heading */
+  .resume-entry,
+  .resume-section-title {
+    break-inside: avoid;
+  }
+
+  .resume-section-title {
+    break-after: avoid;
+  }
+}
