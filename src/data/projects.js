@@ -1,55 +1,96 @@
-import project1 from "../assets/projectsImage/bdnews24.png";
-import project2 from "../assets/projectsImage/bazar-dor.png";
-import project3 from "../assets/projectsImage/fitLog.png";
+import project1 from "../assets/projectsImage/pizza-hub-black.vercel.app-2026-11-27-1648.png";
+import project2 from "../assets/projectsImage/go-gather-devx.vercel.app-2026-11-27-1646.png";
+import project3 from "../assets/projectsImage/bazar-dor.png";
+
 
 const projects = [
   {
     id: 1,
-    title: "Bangla-News-24 ",
+    title: "PizzaHub",
     image: project1,
-    category: "News & Media",
+    category: "Food & Delivery",
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
+      "shadcn/ui",
+      "Node.js",
+      "Express.js",
       "MongoDB",
       "Better Auth",
-      "REST API",
-      "Google OAuth",
-      "GitHub OAuth",
+      "Stripe",
+      "ImgBB",
       "Vercel",
+      "Render",
     ],
     description:
-      "Bangla News 24 is a modern, responsive, and user-friendly online news portal designed to provide readers with the latest news and updates in an organized and accessible way. The platform allows users to explore news articles, browse different categories, and read detailed news stories through a clean and intuitive interface. It offers a smooth reading experience across desktop, tablet, and mobile devices. The application includes user authentication with email and password, Google, and GitHub, allowing users to securely access protected pages. Built with Next.js, TypeScript, Tailwind CSS, MongoDB, and Better Auth, the project demonstrates my practical experience in full-stack web development, API integration, database connectivity, authentication, and route protection. Through this project, I have strengthened my ability to build dynamic, scalable, and secure web applications while improving my understanding of modern web technologies and real-world development practices.",
-    live: "https://bangla-news-24-blond.vercel.app/",
-    github: "https://github.com/DevMohim/Bangla-news-24",
+      "PizzaHub is a full-stack, role-based pizza ordering and delivery platform. Customers browse local pizza shops, search and filter the menu, and place orders with a delivery date and address. Vendors manage their restaurant menus, publish items for admin approval, and accept or reject incoming orders. Admins moderate menu items, block or unblock users, and review all transactions. Vendors can upgrade to a Premium subscription through Stripe Checkout, and Premium is activated only after a verified Stripe webhook. The project demonstrates authentication with JWT and server-side role verification, RESTful API design with Express, MongoDB data modeling with ownership checks, payment integration with webhooks, and a responsive, themed user interface.",
+    live: "https://pizza-hub-black.vercel.app",
+    github: "https://github.com/DevMohim/PizzaHub",
     challenges: [
-      "Implemented Better Auth with email/password, Google, and GitHub authentication.",
-      "Integrated MongoDB using the MongoDB adapter and configured environment variables.",
-      "Protected private routes using Next.js proxy configuration and redirected unauthenticated users to the sign-in page.",
-      "Integrated external REST APIs and handled unexpected HTML responses and JSON parsing errors.",
-      "Resolved dynamic route parameter and asynchronous data-fetching issues.",
-      "Debugged Vercel production build errors related to MongoDB connectivity and environment variable configuration.",
-      "Improved error handling, debugging, and deployment workflows for a full-stack Next.js application.",
+      "Implemented role-based access control with JWT verification and server-side role checks on every protected API.",
+      "Built advanced menu search, category and location filters, and price sorting with escaped regex queries.",
+      "Integrated Stripe Checkout and webhooks so Premium status is activated only after verified payment.",
+      "Enforced free-plan limits of 3 active menu items on the server.",
+      "Designed ownership checks so vendors and customers can only modify their own items and orders.",
+      "Handled deployment across Vercel (frontend) and Render (backend), including CORS and environment configuration.",
+      "Built a responsive, pizza-themed UI with reusable shadcn/ui components and role-based dashboards.",
     ],
     future: [
-      "Browse the latest news and updates.",
-      "Explore news articles by category.",
-      "View detailed news articles on dynamic pages.",
-      "Secure user authentication with email and password.",
-      "Sign in with Google and GitHub using OAuth.",
-      "Protected routes for authenticated users.",
-      "Dynamic data fetching from external REST APIs.",
-      "MongoDB integration for authentication and data management.",
-      "Responsive user interface for desktop, tablet, and mobile devices.",
-      "Deployed on Vercel for online accessibility.",
+      "Real-time order status updates for customers and vendors.",
+      "Customer reviews and ratings for menu items.",
+      "Favorites and wishlist for customers.",
+      "Email notifications when orders are accepted or rejected.",
+      "Order status timeline on the order details page.",
+      "Dark and light mode toggle.",
+      "Premium vendor analytics dashboard.",
     ],
   },
   {
     id: 2,
-    title: "Bazar-Dor",
+    title: "GoGather",
     image: project2,
+    category: "Social Events",
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "Google OAuth",
+      "JWT",
+      "next-themes",
+      "Framer Motion",
+    ],
+    description:
+      "GoGather is a modern social events management platform where anyone can create, discover, and join events, from workshops and meetups to conferences. Users can publish an event in minutes with a title, date, venue, thumbnail, category, and description, then reserve their spot with a single click. Each event shows the organizer's profile and a live list of attendees, and users can manage the events they host from a dedicated dashboard. Visitors can browse upcoming events sorted by date and filter them by type. The platform supports sign-up and login with email and password or Google through Better Auth, a personalized profile with an editable display name and avatar, and a dark and light theme with a fully responsive layout. The project demonstrates full-stack development with a Next.js frontend, an Express and MongoDB REST API, JWT-protected routes, and date validation that prevents selecting past dates.",
+    live: "https://go-gather-devx.vercel.app",
+    github: "https://github.com/DevMohim/GoGather-Client",
+    challenges: [
+      "Built one-click event joining that saves each event to the user's Joined Events list.",
+      "Displayed a live attendee list and organizer profile on every event page.",
+      "Added date validation so past dates cannot be selected when creating or editing events.",
+      "Implemented email/password and Google OAuth authentication with Better Auth and JWT-protected API routes.",
+      "Created a dashboard where users can edit or delete their own events, sorted by upcoming date.",
+      "Built event type filtering and date-sorted discovery for upcoming events.",
+      "Implemented a dark and light theme with a custom green-tinted dark palette and a responsive layout.",
+    ],
+    future: [
+      "Real-time attendee counter updates without page refresh.",
+      "Event reminders by email before the event date.",
+      "Map view for event venues.",
+      "Calendar export for joined events.",
+      "Event comments and discussion threads.",
+    ],
+  },
+  {
+    id: 3,
+    title: "Bazar-Dor",
+    image: project3,
     category: "Market Price Information Web App",
     technologies: ["React", "TypeScript", "Tailwind CSS", "REST API"],
     description:
@@ -73,38 +114,7 @@ const projects = [
     ],
   },
 
-  {
-    id: 3,
-    title: "FitLog",
-    image: project3,
-    category: "Fitness & Workout Planner",
-    technologies: [
-      "Next.js",
-      "Tailwind CSS",
-      "JavaScript (ES6+)",
-      "App router",
-      "LocalStorage",
-    ],
-    description:
-      "FitLog is a user-friendly fitness and workout planning web application designed to help users explore workout plans and organize their fitness routines. Users can browse available exercises, save their preferred workout plans, and add exercises to their personal workout list for easy access. Built with React and Tailwind CSS, the application features a clean, responsive interface and uses LocalStorage to preserve saved workout data across browser sessions. FitLog aims to make workout planning more convenient and help users stay organized with their fitness goals.",
-    live: "https://fit-log-steel.vercel.app/",
-    github: "https://github.com/DevMohim/B14-A6-FitLog",
-    challenges: [
-      "Managing workout plan selection and personal workout list state in React.",
-      "Using LocalStorage to persist saved workout plans across browser sessions.",
-      "Preventing duplicate exercises from being added to the workout list.",
-      "Building reusable components to display workout information consistently.",
-      "Creating a responsive and user-friendly interface for different screen sizes.",
-    ],
-    future: [
-      "Add user authentication and personalized fitness profiles.",
-      "Implement workout progress tracking and completion status.",
-      "Add custom workout plan creation and editing features.",
-      "Introduce workout categories and difficulty-based filtering.",
-      "Add weekly workout schedules and fitness goal tracking.",
-      "Include workout history and progress visualization charts.",
-    ],
-  },
+  
 ];
 
 export default projects;
