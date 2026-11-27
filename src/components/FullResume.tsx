@@ -87,13 +87,10 @@ const SKILLS = [
     category: 'Backend & Database',
     items: 'Node.js, Express, Better Auth, OAuth, JWT, REST API Design, MongoDB, Mongoose',
   },
-  {
-    category: 'Design & UI/UX',
-    items: 'Figma, Wireframing, Design Systems, Logo Design, Brand Identity, Vector Graphics',
-  },
+  
   {
     category: 'Tools & DevOps',
-    items: 'Git, GitHub, Vercel CI/CD, NPM, Postman, VS Code, Agile Pair Programming',
+    items: 'Git, GitHub, Vercel CI/CD, NPM, Postman, VS Code, ShadcnUI',
   },
 ];
 
@@ -133,7 +130,7 @@ export default function FullResume() {
           <a
             href="/resume.pdf"
             download="Muhammad_Mohiuddin_Biswas_Resume.pdf"
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] px-5 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-950/40 transition-all hover:opacity-95"
+            className="inline-flex items-center gap-2 rounded-lg bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] px-5 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-950/40 transition-all hover:opacity-95"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>
@@ -146,7 +143,7 @@ export default function FullResume() {
         {/* Brand accent strip (screen only — backgrounds do not print) */}
         <div
           aria-hidden="true"
-          className="h-1.5 w-full bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] print:hidden"
+          className="h-1.5 w-full bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] print:hidden"
         />
 
         <div className="px-5 py-7 sm:px-9 sm:py-9 print:px-0 print:py-0">
@@ -161,11 +158,11 @@ export default function FullResume() {
             </h1>
 
             <p className="mt-2 text-[12.5px] font-semibold uppercase tracking-[0.16em] text-zinc-800 dark:text-zinc-200 sm:text-[13px]">
-              Full-Stack Software Engineer
+              MERN Stack Developer
             </p>
 
-            <p className="mt-1 text-[12.5px] leading-[1.5] text-zinc-500 dark:text-zinc-400 resume-muted sm:text-[13px]">
-              Specialized in Next.js, React 19, TypeScript, Node.js &amp; Modern UI/UX Architecture
+            <p className="mt-1 text-[12.5px] leading-normal text-zinc-500 dark:text-zinc-400 resume-muted sm:text-[13px]">
+              Specialized in Next.js, React 19, TypeScript, Node.js &amp; Express
             </p>
 
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] font-medium text-zinc-600 dark:text-zinc-400 resume-muted">
@@ -191,10 +188,11 @@ export default function FullResume() {
           <section className="resume-section mb-4">
             <SectionTitle>Professional Summary</SectionTitle>
             <p className="text-[13px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
-              Analytical, solutions-driven Full-Stack Developer (B.Sc Physics, 2023) combining
-              mathematical problem-solving with modern software engineering to build performant,
-              scalable web applications using Next.js (App Router), React 19, TypeScript, Node.js,
-              Better Auth, and Tailwind CSS.
+              Analytical, solutions-driven Full-Stack Developer (B.Sc Physics,
+              2023) combining mathematical problem-solving with modern software
+              engineering to build performant, scalable web applications using
+              Next.js (App Router), React 19, TypeScript, Node.js, Better Auth,
+              and Tailwind CSS.
             </p>
           </section>
 
@@ -206,13 +204,15 @@ export default function FullResume() {
                 <div
                   key={category}
                   className={`grid gap-1 py-1 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-5 ${
-                    index === 0 ? '' : 'border-t border-zinc-200 dark:border-zinc-800 resume-rule'
+                    index === 0
+                      ? ""
+                      : "border-t border-zinc-200 dark:border-zinc-800 resume-rule"
                   }`}
                 >
                   <dt className="text-[11px] font-bold uppercase tracking-wider text-zinc-950 dark:text-white">
                     {category}
                   </dt>
-                  <dd className="text-[12.5px] leading-[1.5] text-zinc-700 dark:text-zinc-300">
+                  <dd className="text-[12.5px] leading-normal text-zinc-700 dark:text-zinc-300">
                     {items}
                   </dd>
                 </div>
@@ -228,56 +228,42 @@ export default function FullResume() {
               <Entry
                 title="Full-Stack Web Development Projects"
                 meta="Independent Project Engineering"
-                period="2023 – Present"
+                period="June,2026 – Present"
               >
                 <p className="mb-2 text-[13px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
-                  Architected and deployed end-to-end web applications with Next.js, TypeScript,
-                  Tailwind CSS, and MongoDB — from API design and authentication to production
-                  hosting on Vercel:
+                  Architected and deployed end-to-end web applications with
+                  Next.js, TypeScript, Tailwind CSS, and MongoDB — from API
+                  design and authentication to production hosting on Vercel:
                 </p>
                 <Bullets
                   items={[
                     <>
                       <strong className="font-semibold text-zinc-950 dark:text-white">
-                        Bangla-News-24:
-                      </strong>{' '}
-                      News platform with category filtering, search, dynamic routing, and Better
-                      Auth.
+                        PizzaHub :
+                      </strong>{" "}
+                      PizzaHub is a role-based pizza ordering and delivery
+                      platform with vendor, admin, and customer dashboards.
                     </>,
                     <>
                       <strong className="font-semibold text-zinc-950 dark:text-white">
-                        FitLog:
-                      </strong>{' '}
-                      Fitness tracker with authenticated dashboards, protected routes, and visual
-                      metric charts.
+                        GoGather :
+                      </strong>{" "}
+                      GoGather is a social events platform where users create,
+                      discover, and join events in one click, with live attendee
+                      lists.
                     </>,
                     <>
                       <strong className="font-semibold text-zinc-950 dark:text-white">
                         Bazar-Dor:
-                      </strong>{' '}
-                      Daily market price aggregator with real-time tracking and efficient MongoDB
-                      queries.
+                      </strong>{" "}
+                      Daily market price aggregator with real-time tracking and
+                      efficient MongoDB queries.
                     </>,
-                    <>
-                      Built secured RESTful endpoints, route guards, and responsive UIs shipped on
-                      Vercel.
-                    </>,
+                    
                   ]}
                 />
               </Entry>
 
-              <Entry
-                title="Visual Design & Brand Identity"
-                meta="UI/UX & Creative Assets"
-                period="2023 – Present"
-              >
-                <Bullets
-                  items={[
-                    'Designed high-fidelity wireframes, component systems, and micro-interactions in Figma.',
-                    'Created brand guidelines, custom vector logos, and modern dark-mode colour palettes.',
-                  ]}
-                />
-              </Entry>
             </div>
           </section>
 
@@ -292,19 +278,9 @@ export default function FullResume() {
                 period="Graduated 2023"
               >
                 <p className="text-[13px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
-                  Analytical thinking, mathematical modelling, and first-principles reasoning
-                  applied to systematic debugging and software design.
-                </p>
-              </Entry>
-
-              <Entry
-                title="Full-Stack & Modern Web Engineering"
-                meta="Self-Directed & Professional Mastery"
-                period="2023 – Present"
-              >
-                <p className="text-[13px] leading-[1.55] text-zinc-700 dark:text-zinc-300">
-                  Self-directed study of React, Next.js (App Router), Node.js, Better Auth, and
-                  Tailwind CSS, applied in production-scale web applications.
+                  Analytical thinking, mathematical modelling, and
+                  first-principles reasoning applied to systematic debugging and
+                  software design.
                 </p>
               </Entry>
             </div>
