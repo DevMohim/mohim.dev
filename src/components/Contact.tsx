@@ -121,11 +121,11 @@ export const ContactSection: React.FC = () => {
     >
       {/* Subtle Background Glow Accents */}
       <div
-        className="absolute top-1/4 -left-48 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none"
+        className="absolute top-1/4 -left-48 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(79,70,229,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-1/3 -right-48 w-96 h-96 bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-[140px] pointer-events-none"
+        className="absolute bottom-1/3 -right-48 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -134,7 +134,7 @@ export const ContactSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
           {/* Badge: GET IN TOUCH */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold tracking-wider uppercase mb-4 shadow-sm">
+          <div data-anim="fade-down" className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold tracking-wider uppercase mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#6366F1]" />
             <span className="bg-gradient-to-r from-[#6366F1] to-[#A855F7] bg-clip-text text-transparent">
               GET IN TOUCH
@@ -142,12 +142,15 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Title */}
-          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2] mb-4">
+          <h2
+            data-split
+            className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2] mb-4"
+          >
             Let&apos;s Work Together
           </h2>
 
           {/* Subtitle */}
-          <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p data-anim="fade-up" className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Have a project in mind, a question, or just want to say hi? Feel free to drop a message!
           </p>
         </div>
@@ -156,7 +159,11 @@ export const ContactSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-start">
           
           {/* Left Column: Quick Contact Info (2 Columns width - lg:col-span-2) */}
-          <div className="lg:col-span-2 space-y-6">
+          <div
+            data-anim-stagger="fade-up"
+            data-stagger="0.12"
+            className="lg:col-span-2 space-y-6"
+          >
             
             {/* Introductory Card & Status */}
             <div className="p-6 rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/50 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800/80 relative overflow-hidden group">
@@ -383,7 +390,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Right Column: Direct Message Form (3 Columns width - lg:col-span-3) */}
-          <div className="lg:col-span-3 relative">
+          <div data-anim="slide-right" className="lg:col-span-3 relative">
             
             {/* Ambient Background Glow Accent behind the form */}
             <div

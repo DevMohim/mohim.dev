@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import { Mail, ArrowUp } from 'lucide-react';
+import { useGsapAnimations } from '@/hooks/useGsapAnimations';
 
 interface NavLink {
   name: string;
@@ -18,6 +19,10 @@ const NAV_LINKS: NavLink[] = [
 ];
 
 export const Footer: React.FC = () => {
+  const footerRef = useRef<HTMLElement>(null);
+  // Scroll reveals for the footer blocks (works on every route).
+  useGsapAnimations(footerRef);
+
   // Smooth scroll handler with offset for navigation links
   const handleScrollTo = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -52,7 +57,10 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative bg-zinc-50 dark:bg-[#09090B] border-t border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 overflow-hidden print:hidden">
+    <footer
+      ref={footerRef}
+      className="relative bg-zinc-50 dark:bg-[#09090B] border-t border-zinc-200 dark:border-zinc-800/80 text-zinc-600 dark:text-zinc-400 overflow-hidden print:hidden"
+    >
       {/* Ambient background glow */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-24 bg-linear-to-r from-indigo-500/10 dark:from-indigo-600/5 via-purple-500/10 dark:via-purple-600/10 to-indigo-500/10 dark:to-indigo-600/5 blur-3xl pointer-events-none"
@@ -61,7 +69,10 @@ export const Footer: React.FC = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         {/* Top Row (Flex Container - Between Layout) */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-zinc-200 dark:border-zinc-800/80">
+        <div
+          data-anim="fade-up"
+          className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-zinc-200 dark:border-zinc-800/80"
+        >
           {/* Left Side: Brand Logo & Tagline */}
           <div className="max-w-md">
             <a
@@ -162,7 +173,10 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Navigation Links Recap (Horizontal Minimal List) */}
-        <div className="py-8 border-b border-zinc-200 dark:border-zinc-800/80 flex flex-wrap items-center justify-center md:justify-start gap-x-8 gap-y-3">
+        <div
+          data-anim="fade-up"
+          className="py-8 border-b border-zinc-200 dark:border-zinc-800/80 flex flex-wrap items-center justify-center md:justify-start gap-x-8 gap-y-3"
+        >
           <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mr-2 hidden sm:inline">
             Quick Navigation:
           </span>
@@ -179,7 +193,10 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Row (Copyright & Credits + Back to Top) */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div
+          data-anim="fade-up"
+          className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
           {/* Copyright & Tech Stack Credits */}
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 text-center sm:text-left">
             &copy; 2026{" "}

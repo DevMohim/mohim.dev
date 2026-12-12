@@ -33,11 +33,11 @@ const ProjectsSection = () => {
     >
       {/* Background ambient lighting */}
       <div
-        className="absolute top-1/4 -right-40 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none"
+        className="absolute top-1/4 -right-40 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(79,70,229,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-10 -left-40 w-96 h-96 bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-[140px] pointer-events-none"
+        className="absolute bottom-10 -left-40 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -45,29 +45,36 @@ const ProjectsSection = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
+          <div data-anim="fade-down" className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-[#6366F1]" />
             <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] bg-clip-text text-transparent">
               MY FEATURED WORK
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2] mb-4">
+          <h2
+            data-split
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2] mb-4"
+          >
             Projects I&apos;ve Built
           </h2>
 
-          <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p data-anim="fade-up" className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             A selection of my recent full-stack and web development projects, showcasing modern tech stacks and responsive design.
           </p>
         </div>
 
         {/* 3-Column Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div
+          data-anim-stagger="fade-up"
+          data-stagger="0.15"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+        >
           {projects.map((project) => (
             <div
               key={project.id}
               onClick={() => handleCardClick(project.id)}
-              className="group relative rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-md p-5 flex flex-col justify-between overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:border-[#8B5CF6]/50 hover:shadow-[0_10px_30px_rgba(139,92,246,0.12)]"
+              className="group relative rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-md p-5 flex flex-col justify-between overflow-hidden cursor-pointer transition-[transform,border-color,box-shadow,background-color] duration-300 hover:-translate-y-2 hover:border-[#8B5CF6]/50 hover:shadow-[0_10px_30px_rgba(139,92,246,0.12)]"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {

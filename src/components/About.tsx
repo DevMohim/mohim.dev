@@ -108,11 +108,11 @@ const AboutSection = () => {
     >
       {/* Ambient background glows */}
       <div
-        className="absolute top-1/3 -left-48 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-600/10 rounded-full blur-[128px] pointer-events-none"
+        className="absolute top-1/3 -left-48 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(79,70,229,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-10 right-0 w-80 h-80 bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"
+        className="absolute bottom-10 right-0 w-80 h-80 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -120,14 +120,17 @@ const AboutSection = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
+          <div data-anim="fade-down" className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-[#6366F1]" />
             <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] bg-clip-text text-transparent">
               ABOUT ME
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2]">
+          <h2
+            data-split
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2]"
+          >
             Engineering Seamless Web Experiences with Logic &amp; Creativity
           </h2>
         </div>
@@ -136,7 +139,10 @@ const AboutSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
           {/* Left Column: My Story & Mindset */}
-          <div className="lg:col-span-6 flex flex-col space-y-5 text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed">
+          <div
+            data-anim-stagger="fade-up"
+            className="lg:col-span-6 flex flex-col space-y-5 text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed"
+          >
             
             <p>
               My journey into software engineering originated in the study of{' '}
@@ -178,11 +184,15 @@ const AboutSection = () => {
           </div>
 
           {/* Right Column: Key Highlights Grid (2x2 Cards) */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
+          <div
+            data-anim-stagger="fade-up"
+            data-stagger="0.13"
+            className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5"
+          >
             {HIGHLIGHTS.map((item) => (
               <div
                 key={item.title}
-                className="group relative p-6 rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-md hover:border-[#8B5CF6]/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-950/10 dark:hover:shadow-indigo-950/20 flex flex-col justify-between"
+                className="group relative p-6 rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-md hover:border-[#8B5CF6]/50 transition-[transform,border-color,box-shadow,background-color] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-950/10 dark:hover:shadow-indigo-950/20 flex flex-col justify-between"
               >
                 {/* Subtle card top glow on hover */}
                 <div

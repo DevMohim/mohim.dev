@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { ScrollTrigger } from '@/lib/gsap';
 import {
   GraduationCap,
   Briefcase,
@@ -173,7 +174,7 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
 
   return (
     <div
-      className={`group relative rounded-2xl bg-white/90 dark:bg-zinc-900/50 border backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
+      className={`group relative rounded-2xl bg-white/90 dark:bg-zinc-900/50 border backdrop-blur-md p-6 sm:p-7 transition-[transform,box-shadow,border-color,background-color] duration-300 hover:-translate-y-1 hover:shadow-xl ${
         isHighlighted
           ? 'border-[#8B5CF6] shadow-[0_0_25px_rgba(139,92,246,0.25)] ring-1 ring-[#8B5CF6]/50'
           : 'border-zinc-200/80 dark:border-zinc-800/80 hover:border-[#8B5CF6]/60 dark:hover:shadow-indigo-950/30'
@@ -277,7 +278,7 @@ const TimelineCard: React.FC<TimelineCardProps> = ({
               key={skill}
               type="button"
               onClick={() => onSkillSelect(skill)}
-              className={`text-[11px] font-medium px-2.5 py-0.5 rounded-md transition-all duration-200 cursor-pointer ${
+              className={`text-[11px] font-medium px-2.5 py-0.5 rounded-md transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer ${
                 isSelected
                   ? 'bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white shadow-[0_0_10px_rgba(139,92,246,0.4)] border border-transparent'
                   : 'bg-zinc-800/60 hover:bg-zinc-700/60 text-zinc-300 border border-zinc-700/40 hover:border-zinc-600'
@@ -324,6 +325,12 @@ const ResumeSection: React.FC = () => {
     }, 800);
   };
 
+  // Filtering and expanding cards move everything below them, so the GSAP
+  // ScrollTrigger positions have to be recalculated.
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, [activeFilter, expandedCards]);
+
   return (
     <section
       id="resume"
@@ -331,11 +338,11 @@ const ResumeSection: React.FC = () => {
     >
       {/* Background Ambient Glows */}
       <div
-        className="absolute top-1/4 -left-48 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none"
+        className="absolute top-1/4 -left-48 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(79,70,229,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-1/4 -right-48 w-96 h-96 bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-[140px] pointer-events-none"
+        className="absolute bottom-1/4 -right-48 w-96 h-96 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -344,7 +351,7 @@ const ResumeSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           {/* Badge: MY JOURNEY */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold tracking-wider uppercase mb-4 shadow-sm">
+          <div data-anim="fade-down" className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold tracking-wider uppercase mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#6366F1]" />
             <span className="bg-gradient-to-r from-[#6366F1] to-[#A855F7] bg-clip-text text-transparent">
               MY JOURNEY
@@ -352,21 +359,28 @@ const ResumeSection: React.FC = () => {
           </div>
 
           {/* Title: Education & Experience */}
-          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2] mb-4">
+          <h2
+            data-split
+            className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2] mb-4"
+          >
             Education &amp; Experience
           </h2>
 
           {/* Subtitle */}
-          <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p data-anim="fade-up" className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             A summary of my academic background, technical learning journey, and developer experience.
           </p>
 
           {/* Interactive Filter Pills */}
-          <div className="flex items-center justify-center gap-2 mt-8">
+          <div
+            data-anim-stagger="fade-up"
+            data-stagger="0.08"
+            className="flex items-center justify-center gap-2 mt-8"
+          >
             <button
               type="button"
               onClick={() => setActiveFilter('all')}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer ${
                 activeFilter === 'all'
                   ? 'bg-zinc-900 text-white dark:bg-zinc-800 dark:text-white border border-zinc-800 dark:border-zinc-700 shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white bg-white dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800/60 shadow-2xs'
@@ -377,7 +391,7 @@ const ResumeSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveFilter('education')}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer flex items-center gap-1.5 ${
                 activeFilter === 'education'
                   ? 'bg-indigo-600/15 dark:bg-indigo-600/20 text-[#6366F1] border border-indigo-500/40 shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 bg-white dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800/60 shadow-2xs'
@@ -389,7 +403,7 @@ const ResumeSection: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveFilter('experience')}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer flex items-center gap-1.5 ${
                 activeFilter === 'experience'
                   ? 'bg-purple-600/15 dark:bg-purple-600/20 text-[#8B5CF6] border border-purple-500/40 shadow-sm'
                   : 'text-zinc-600 dark:text-zinc-400 hover:text-purple-600 dark:hover:text-purple-400 bg-white dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800/60 shadow-2xs'
@@ -424,7 +438,7 @@ const ResumeSection: React.FC = () => {
           {(activeFilter === 'all' || activeFilter === 'education') && (
             <div className={activeFilter === 'education' ? 'lg:col-span-2 max-w-3xl mx-auto w-full' : ''}>
               {/* Column Header */}
-              <div className="flex items-center gap-3 mb-8">
+              <div data-anim="fade-up" className="flex items-center gap-3 mb-8">
                 <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-[#6366F1] flex items-center justify-center shadow-inner">
                   <GraduationCap className="w-5 h-5" />
                 </div>
@@ -439,7 +453,11 @@ const ResumeSection: React.FC = () => {
               </div>
 
               {/* Timeline Container with Connector Line */}
-              <div className="relative pl-6 sm:pl-8 space-y-7 before:absolute before:left-2 sm:before:left-3 before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-[#6366F1] before:via-[#8B5CF6]/40 before:to-transparent">
+              <div
+                data-anim-stagger="fade-up"
+                data-stagger="0.15"
+                className="relative pl-6 sm:pl-8 space-y-7 before:absolute before:left-2 sm:before:left-3 before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-[#6366F1] before:via-[#8B5CF6]/40 before:to-transparent"
+              >
                 {EDUCATION_ITEMS.map((item) => (
                   <TimelineCard
                     key={item.id}
@@ -458,7 +476,7 @@ const ResumeSection: React.FC = () => {
           {(activeFilter === 'all' || activeFilter === 'experience') && (
             <div className={activeFilter === 'experience' ? 'lg:col-span-2 max-w-3xl mx-auto w-full' : ''}>
               {/* Column Header */}
-              <div className="flex items-center gap-3 mb-8">
+              <div data-anim="fade-up" className="flex items-center gap-3 mb-8">
                 <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-[#8B5CF6] flex items-center justify-center shadow-inner">
                   <Briefcase className="w-5 h-5" />
                 </div>
@@ -473,7 +491,11 @@ const ResumeSection: React.FC = () => {
               </div>
 
               {/* Timeline Container with Connector Line */}
-              <div className="relative pl-6 sm:pl-8 space-y-7 before:absolute before:left-2 sm:before:left-3 before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-[#8B5CF6] before:via-[#A855F7]/40 before:to-transparent">
+              <div
+                data-anim-stagger="fade-up"
+                data-stagger="0.15"
+                className="relative pl-6 sm:pl-8 space-y-7 before:absolute before:left-2 sm:before:left-3 before:top-3 before:bottom-3 before:w-px before:bg-gradient-to-b before:from-[#8B5CF6] before:via-[#A855F7]/40 before:to-transparent"
+              >
                 {EXPERIENCE_ITEMS.map((item) => (
                   <TimelineCard
                     key={item.id}
@@ -491,7 +513,10 @@ const ResumeSection: React.FC = () => {
         </div>
 
         {/* Interactive Action CTA (Download Resume Button) */}
-        <div className="relative rounded-2xl bg-gradient-to-r from-zinc-100/90 via-white to-zinc-100/90 dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-900/90 border border-zinc-200 dark:border-zinc-800/90 backdrop-blur-xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden shadow-xl dark:shadow-2xl">
+        <div
+          data-anim="fade-up"
+          className="relative rounded-2xl bg-gradient-to-r from-zinc-100/90 via-white to-zinc-100/90 dark:from-zinc-900/90 dark:via-zinc-900/70 dark:to-zinc-900/90 border border-zinc-200 dark:border-zinc-800/90 backdrop-blur-xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden shadow-xl dark:shadow-2xl"
+        >
           
           {/* Subtle Ambient Radial Glow inside Banner */}
           <div

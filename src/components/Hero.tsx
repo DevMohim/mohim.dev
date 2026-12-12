@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import heroImg from '@/assets/heroImage/devHeroImg.png';
 
@@ -10,13 +10,64 @@ const ROLES = [
   'Next.js & React Specialist',
 ];
 
-const HeroSection = () => {
+const ROLE_TEXT =
+  'bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] bg-clip-text text-transparent font-bold';
+
+const REDUCE_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const subscribeReducedMotion = (onChange: () => void) => {
+  const query = window.matchMedia(REDUCE_MOTION_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
+const getReducedMotion = () => window.matchMedia(REDUCE_MOTION_QUERY).matches;
+const getReducedMotionOnServer = () => false;
+
+/**
+ * The typewriter publishes a state update every 40–85 ms. Keeping it in its
+ * own component means only this text node re-renders — not the hero's
+ * portrait, CTAs and social links. It also stops scheduling timers while the
+ * hero is off-screen or the tab is in the background, so an idle tab (or a
+ * visitor reading the contact section) costs nothing.
+ */
+const RoleTypewriter = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const textRef = useRef<HTMLSpanElement>(null);
+  const reduceMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotion,
+    getReducedMotionOnServer
+  );
+
+  useEffect(() => {
+    let inView = true;
+    const el = textRef.current;
+    const observer = el
+      ? new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          setIsPaused(document.hidden || !inView);
+        })
+      : null;
+    if (el && observer) observer.observe(el);
+
+    const onVisibilityChange = () => setIsPaused(document.hidden || !inView);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
 
   // Typewriter effect loop
   useEffect(() => {
+    // Reduced motion: the static span below is shown instead, so stop typing.
+    if (reduceMotion) return;
+
+    if (isPaused) return;
+
     const currentRole = ROLES[roleIndex];
     let timer: NodeJS.Timeout;
 
@@ -46,8 +97,19 @@ const HeroSection = () => {
     }
 
     return () => clearTimeout(timer);
-  }, [displayedText, isDeleting, roleIndex]);
+  }, [displayedText, isDeleting, roleIndex, isPaused, reduceMotion]);
 
+  return (
+    <>
+      <span ref={textRef} className={`${ROLE_TEXT} motion-reduce:hidden`}>
+        {displayedText}
+      </span>
+      <span className={`${ROLE_TEXT} hidden motion-reduce:inline`}>{ROLES[0]}</span>
+    </>
+  );
+};
+
+const HeroSection = () => {
   // Smooth scroll handler for "View Projects"
   const handleScrollToProjects = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -74,11 +136,11 @@ const HeroSection = () => {
     >
       {/* Ambient background glowing orbs */}
       <div
-        className="absolute top-10 left-1/2 -translate-x-1/2 w-155 h-100 bg-linear-to-tr from-indigo-500/15 dark:from-indigo-600/20 via-purple-500/10 dark:via-purple-600/15 to-transparent rounded-full blur-[140px] pointer-events-none"
+        className="absolute top-10 left-1/2 -translate-x-1/2 w-155 h-100 bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.16),rgba(168,85,247,0.10)_45%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.2),rgba(147,51,234,0.13)_45%,transparent_72%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-10 right-5 w-72 h-72 bg-purple-600/10 dark:bg-purple-700/10 rounded-full blur-[100px] pointer-events-none"
+        className="absolute bottom-10 right-5 w-72 h-72 bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(126,34,206,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -87,7 +149,7 @@ const HeroSection = () => {
           {/* Left Column: Text & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             {/* Status Pill Badge */}
-            <div className="self-start inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm font-medium backdrop-blur-md shadow-sm mb-4 transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700">
+            <div data-anim="fade-down" className="self-start inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs sm:text-sm font-medium backdrop-blur-md shadow-sm mb-4 transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
@@ -96,16 +158,17 @@ const HeroSection = () => {
             </div>
 
             {/* Main Name */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-[#FAFAFA] leading-[1.15] mb-3">
+            <h1
+              data-split
+              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-[#FAFAFA] leading-[1.15] mb-3"
+            >
               Muhammad Mohiuddin Biswas
             </h1>
 
             {/* Animated Role Text with Typewriter Effect */}
-            <div className="text-xl sm:text-2xl lg:text-3xl font-medium text-zinc-700 dark:text-zinc-300 mb-4 flex items-center flex-wrap gap-2 min-h-10">
+            <div data-anim="fade-up" className="text-xl sm:text-2xl lg:text-3xl font-medium text-zinc-700 dark:text-zinc-300 mb-4 flex items-center flex-wrap gap-2 min-h-10">
               <span className="text-zinc-500 dark:text-zinc-400">I am a</span>
-              <span className="bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] bg-clip-text text-transparent font-bold">
-                {displayedText}
-              </span>
+              <RoleTypewriter />
               <span
                 className="inline-block w-0.75 h-6 sm:h-8 bg-[#6366F1] animate-pulse ml-0.5 rounded-sm"
                 aria-hidden="true"
@@ -113,7 +176,7 @@ const HeroSection = () => {
             </div>
 
             {/* Headline / Brief Intro */}
-            <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-6">
+            <p data-anim="fade-up" className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed mb-6">
               Crafting high-performance, pixel-perfect web applications with
               modern technologies like React, Next.js, and Tailwind CSS.
               Bridging the gap between design aesthetic and robust full-stack
@@ -121,7 +184,7 @@ const HeroSection = () => {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 mb-6">
+            <div data-anim-stagger="fade-up" className="flex flex-wrap items-center gap-4 mb-6">
               {/* Primary Button */}
               <a
                 href="/resume.pdf"
@@ -168,7 +231,7 @@ const HeroSection = () => {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-3">
+            <div data-anim-stagger="pop" className="flex items-center gap-3">
               <span className="text-xs uppercase tracking-wider text-zinc-500 font-semibold mr-1">
                 Connect:
               </span>
@@ -240,7 +303,7 @@ const HeroSection = () => {
 
           {/* Right Column: Profile Image Showcase */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative group max-w-85 sm:max-w-97.5 w-full">
+            <div data-anim="zoom-in" className="relative group max-w-85 sm:max-w-97.5 w-full">
               {/* Glowing Aura Background */}
               <div
                 className="absolute -inset-2 bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] rounded-3xl blur-2xl opacity-30 dark:opacity-40 group-hover:opacity-60 dark:group-hover:opacity-70 transition-opacity duration-500"
@@ -257,19 +320,20 @@ const HeroSection = () => {
                       alt="Muhammad Mohiuddin Biswas"
                       priority
                       placeholder="blur"
+                      sizes="(max-width: 640px) 340px, 390px"
                       className="rounded-2xl object-cover object-center w-full h-full transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                 </div>
 
                 {/* Floating Tech Badge (Bottom Left) */}
-                <div className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200 backdrop-blur-md shadow-xl flex items-center gap-2 transition-transform duration-300 group-hover:translate-x-1">
+                <div data-anim="pop" className="absolute -bottom-3 -left-3 sm:-bottom-4 sm:-left-4 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200 backdrop-blur-md shadow-xl flex items-center gap-2 transition-transform duration-300 group-hover:translate-x-1">
                   <span className="text-base">⚡</span>
                   <span>Next.js &amp; React Specialist</span>
                 </div>
 
                 {/* Floating Tech Badge (Top Right) */}
-                <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-zinc-900/90 border border-indigo-500/40 text-xs font-semibold text-indigo-600 dark:text-indigo-300 backdrop-blur-md shadow-lg flex items-center gap-1.5 transition-transform duration-300 group-hover:-translate-y-1">
+                <div data-anim="pop" className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 px-3.5 py-1.5 rounded-xl bg-white/95 dark:bg-zinc-900/90 border border-indigo-500/40 text-xs font-semibold text-indigo-600 dark:text-indigo-300 backdrop-blur-md shadow-lg flex items-center gap-1.5 transition-transform duration-300 group-hover:-translate-y-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400 animate-pulse" />
                   <span>Full-Stack</span>
                 </div>

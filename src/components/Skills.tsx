@@ -250,11 +250,11 @@ const SkillsSection = () => {
     >
       {/* Background ambient lighting */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-indigo-500/10 dark:bg-indigo-600/10 rounded-full blur-[160px] pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.14),transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(79,70,229,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-5 left-10 w-80 h-80 bg-purple-500/10 dark:bg-purple-600/10 rounded-full blur-[130px] pointer-events-none"
+        className="absolute bottom-5 left-10 w-80 h-80 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.14),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.18),transparent_70%)] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -262,28 +262,35 @@ const SkillsSection = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
+          <div data-anim="fade-down" className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-[#6366F1]" />
             <span className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] bg-clip-text text-transparent">
               MY TECH STACK
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2] mb-4">
+          <h2
+            data-split
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-900 dark:text-[#FAFAFA] tracking-tight leading-[1.2] mb-4"
+          >
             Technologies &amp; Tools I Work With
           </h2>
 
-          <p className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p data-anim="fade-up" className="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             A curated list of technologies I use to build scalable, high-performance web applications and sleek user interfaces.
           </p>
         </div>
 
         {/* 3-Column Categorized Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div
+          data-anim-stagger="fade-up"
+          data-stagger="0.15"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+        >
           {SKILL_CATEGORIES.map((category) => (
             <div
               key={category.title}
-              className="group relative rounded-2xl bg-white/80 dark:bg-zinc-900/40 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-7 flex flex-col justify-between overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-[#8B5CF6]/50 hover:shadow-[0_10px_30px_rgba(139,92,246,0.12)]"
+              className="group relative rounded-2xl bg-white/80 dark:bg-zinc-900/40 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/80 p-6 sm:p-7 flex flex-col justify-between overflow-hidden transition-[transform,border-color,box-shadow,background-color] duration-500 hover:-translate-y-2 hover:border-[#8B5CF6]/50 hover:shadow-[0_10px_30px_rgba(139,92,246,0.12)]"
             >
               {/* Top border glowing gradient beam on hover */}
               <div
@@ -317,7 +324,11 @@ const SkillsSection = () => {
                 </p>
 
                 {/* Skill Pills Grid */}
-                <div className="flex flex-wrap gap-2.5">
+                <div
+                  data-anim-stagger="pop"
+                  data-stagger="0.045"
+                  className="flex flex-wrap gap-2.5"
+                >
                   {category.skills.map((skill) => (
                     <div
                       key={skill.name}

@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { useGsapAnimations } from '@/hooks/useGsapAnimations';
 
 interface NavItem {
   name: string;
@@ -23,37 +24,50 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const { theme, toggleTheme, mounted } = useTheme();
+  const headerRef = useRef<HTMLElement>(null);
+  // The bar's content eases in on mount (fires immediately — it's sticky at the top).
+  useGsapAnimations(headerRef);
 
   // Handle scroll effect for navbar background & active link detection
   useEffect(() => {
-    const handleScroll = () => {
-      // Toggle sticky style on scroll
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    let frame = 0;
 
-      // Track active section based on scroll position
-      const scrollPosition = window.scrollY + 120;
+    const update = () => {
+      frame = 0;
+
+      // Toggle sticky style on scroll (state only changes when it flips).
+      const scrolled = window.scrollY > 20;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+
+      // Track active section based on scroll position. When the probe falls
+      // outside every section (past the last one) the previous link stays
+      // active, which is exactly what we want at the bottom of the page.
+      const probe = window.scrollY + 120;
+      let current = '';
       for (const item of NAV_ITEMS) {
-        const sectionId = item.href.replace('#', '');
-        const section = document.getElementById(sectionId);
-        if (section) {
-          const top = section.offsetTop;
-          const height = section.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
+        const section = document.getElementById(item.href.slice(1));
+        if (!section) continue;
+        if (probe >= section.offsetTop && probe < section.offsetTop + section.offsetHeight) {
+          current = item.href.slice(1);
+          break;
         }
       }
+      if (current) setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    // Scroll events fire far more often than frames; coalesce them into one
+    // layout read per animation frame.
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial check
+    update(); // Initial check
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Close mobile drawer on resize to larger screens
@@ -108,13 +122,14 @@ const Navbar = () => {
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-50 w-full transition-all duration-300 print:hidden ${
         isScrolled
           ? 'bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/60 shadow-lg shadow-black/5 dark:shadow-black/20'
           : 'bg-white/60 dark:bg-zinc-950/60 backdrop-blur-md border-b border-zinc-200/50 dark:border-zinc-800/40'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div data-anim="fade-down" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           
           {/* Left Side: Brand / Logo */}
