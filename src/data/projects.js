@@ -1,13 +1,66 @@
-import project1 from "../assets/projectsImage/pizza-hub-black.vercel.app-2026-11-27-1648.png";
-import project2 from "../assets/projectsImage/go-gather-devx.vercel.app-2026-11-27-1646.png";
-import project3 from "../assets/projectsImage/bazar-dor.png";
+import project2 from "../assets/projectsImage/pizza-hub-black.vercel.app-2026-11-27-1648.png";
+import project3 from "../assets/projectsImage/go-gather-devx.vercel.app-2026-11-27-1646.png";
+import project1 from "../assets/projectsImage/beche-daw.vercel.app_ (1).png";
 
 
 const projects = [
   {
     id: 1,
-    title: "PizzaHub",
+    title: "BecheDaw",
     image: project1,
+    category: "Second-Hand Buy & Sell Marketplace",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Motion",
+      "React Hook Form",
+      "Zod",
+      "Recharts",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "SSLCommerz",
+      "Stripe",
+      "Google Gemini API",
+    ],
+    description:
+      "BecheDaw is a second-hand marketplace for buying and selling pre-owned goods. Users can browse listings, sell their unused items, save favourites to a wishlist, and pay securely through an escrow-protected checkout. Separate dashboards for buyers, sellers, and admins manage listings, orders, and approvals, while an AI shopping assistant answers questions using real listings. Built with a responsive design and modern web technologies, BecheDaw helps give products a second life and promotes more sustainable shopping.",
+    live: "https://beche-daw.vercel.app",
+    github: "https://github.com/DevMohim/BecheDaw",
+    challenges: [
+      "Implementing secure authentication and role-based access control for buyers, sellers, and admins",
+      "Designing an efficient listing and management system with approval workflow",
+      "Integrating secure payment processing with server-side verification",
+      "Modeling and managing relationships between users, listings, orders, and payments in MongoDB",
+      "Building backend search, filtering, sorting, and pagination for listings",
+      "Computing dashboard analytics with MongoDB aggregation pipelines",
+      "Handling image uploads and cloud-based image storage",
+      "Building a grounded AI shopping assistant that never invents products or prices",
+      "Managing asynchronous API requests and error handling across the client",
+      "Building a fully responsive and user-friendly marketplace interface",
+    ],
+    features: [
+      "Role-based marketplace for buying and selling pre-owned goods",
+      "Seller application and admin approval workflow",
+      "Listings with images, price, condition, category, and location",
+      "Search, filters, sorting, and pagination",
+      "BecheDaw Assistant: an AI shopping assistant grounded in real listings",
+      "Secure checkout with server-side payment verification",
+      "Order tracking from pending to delivered",
+      "Escrow-protected seller payouts after delivery",
+      "Wishlist for saving listings",
+      "Reviews and seller ratings",
+      "Separate dashboards for buyers, sellers, and admins",
+      "Platform analytics with charts",
+    ],
+  },
+  {
+    id: 2,
+    title: "PizzaHub",
+    image: project2,
     category: "Food & Delivery",
     technologies: [
       "Next.js",
@@ -48,9 +101,9 @@ const projects = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     title: "GoGather",
-    image: project2,
+    image: project3,
     category: "Social Events",
     technologies: [
       "Next.js 16",
@@ -87,34 +140,6 @@ const projects = [
       "Event comments and discussion threads.",
     ],
   },
-  {
-    id: 3,
-    title: "Bazar-Dor",
-    image: project3,
-    category: "Market Price Information Web App",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "REST API"],
-    description:
-      "Bazar-Dor is a responsive market price information web application designed to help users stay informed about the latest prices of everyday essential commodities. The platform provides an intuitive interface for exploring product prices and understanding current market rates, helping users make informed purchasing decisions. With a clean design and responsive layout, Bazar-Dor aims to make market price information more accessible and convenient for everyone.",
-    live: "https://bazar-dor-rose.vercel.app/",
-    github: "https://github.com/DevMohim/B14-A07-BazarDor",
-    challenges: [
-      "Fetching and displaying market price data from external APIs.",
-      "Handling asynchronous data fetching and unexpected API responses.",
-      "Organizing product information to make market rates easy to understand.",
-      "Designing a responsive interface for different screen sizes.",
-      "Presenting price information clearly to improve readability and user experience.",
-    ],
-    future: [
-      "Integrate a reliable API for regularly updated market prices.",
-      "Add category-based filtering for different essential commodities.",
-      "Implement search functionality to find products quickly.",
-      "Display historical price data and price comparison charts.",
-      "Add district-wise market price comparisons.",
-      "Provide price change indicators to highlight increases and decreases.",
-    ],
-  },
-
-  
 ];
 
 export default projects;
