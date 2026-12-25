@@ -105,19 +105,24 @@ const EXPERIENCE_ITEMS: TimelineItem[] = [
     organization: 'Independent Project Engineering',
     typeBadge: 'Engineering',
     description:
-      'Designed and implemented end-to-end full-stack web applications with Next.js, Tailwind CSS, TypeScript, and modern authentication. Engineered robust RESTful APIs, optimized database operations, route protection, and delivered responsive, high-performance user experiences.',
+      'Designed and implemented three end-to-end full-stack web applications with Next.js, Tailwind CSS, TypeScript, and modern authentication: BecheDaw, PizzaHub, and GoGather. Engineered robust RESTful APIs, optimized database operations, role-based route protection, and delivered responsive, high-performance user experiences.',
     highlights: [
-      'Architected and deployed full-stack products including Bangla-News-24, FitLog, and Bazar-Dor',
-      'Constructed secured RESTful endpoints, database schemas, and role-based route guards',
-      'Implemented fluid responsive layouts with sub-second page performance on Vercel',
+      'BecheDaw: second-hand marketplace with buyer, seller, and admin dashboards, escrow-protected Stripe & SSLCommerz checkout, and an AI shopping assistant grounded in real listings',
+      'PizzaHub: role-based pizza ordering and delivery platform with vendor, admin, and customer dashboards, Stripe webhook-verified Premium subscriptions, and advanced menu search & filters',
+      'GoGather: social events platform with one-click joining, live attendee lists, a host dashboard, and Google OAuth authentication via Better Auth',
+      'Constructed secured RESTful endpoints, MongoDB schemas, and role-based route guards',
+      'Implemented fluid responsive layouts with sub-second page performance deployed on Vercel',
     ],
     skills: [
       'Full-Stack Dev',
       'Next.js',
       'TypeScript',
       'Tailwind CSS',
+      'MongoDB',
+      'Express',
+      'Better Auth',
+      'Stripe',
       'REST APIs',
-      'Route Protection',
       'Vercel',
     ],
     icon: Layers,
@@ -549,10 +554,9 @@ const ResumeSection: React.FC = () => {
               <ExternalLink className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
             </Link>
 
-            {/* Download Full Resume (PDF) Button */}
+            {/* Download Full Resume (PDF) Button — opens the online CV print dialog */}
             <a
-              href="/resume.pdf"
-              download="Muhammad_Mohiuddin_Biswas_Resume.pdf"
+              href="/FullResume?print=1"
               onClick={handleDownloadClick}
               className="bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white font-medium rounded-full px-8 py-3.5 hover:shadow-[0_0_30px_rgba(139,92,246,0.4)] transition-all flex items-center gap-2 group cursor-pointer shadow-lg shadow-indigo-950/50 active:scale-95"
             >

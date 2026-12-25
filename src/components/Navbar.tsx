@@ -200,8 +200,7 @@ const Navbar = () => {
 
             {/* Desktop Resume CTA Button */}
             <a
-              href="/resume.pdf"
-              download="Muhammad_Mohiuddin_Biswas_Resume.pdf"
+              href="/FullResume?print=1"
               className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm lg:text-base font-medium text-white bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] hover:opacity-90 hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] active:scale-95 transition-all duration-300 cursor-pointer"
             >
               <span>Download CV</span>
@@ -314,8 +313,7 @@ const Navbar = () => {
           {/* Mobile Download CV CTA */}
           <div className="pt-3 pb-1">
             <a
-              href="/resume.pdf"
-              download="Muhammad_Mohiuddin_Biswas_Resume.pdf"
+              href="/FullResume?print=1"
               onClick={() => setIsMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-full text-base font-medium text-white bg-gradient-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] hover:opacity-90 active:scale-98 shadow-md shadow-indigo-950/50 transition-all duration-200"
             >

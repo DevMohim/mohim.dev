@@ -86,7 +86,7 @@ export default async function ProjectDetailsPage({ searchParams }: Props) {
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 1024px"
-              className="object-cover"
+              className="object-cover object-top"
             />
             <div
               aria-hidden="true"

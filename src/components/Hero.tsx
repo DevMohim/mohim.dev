@@ -187,8 +187,7 @@ const HeroSection = () => {
             <div data-anim-stagger="fade-up" className="flex flex-wrap items-center gap-4 mb-6">
               {/* Primary Button */}
               <a
-                href="/resume.pdf"
-                download="Muhammad_Mohiuddin_Biswas_Resume.pdf"
+                href="/FullResume?print=1"
                 className="inline-flex items-center justify-center gap-2 bg-linear-to-r from-[#6366F1] via-[#8B5CF6] to-[#A855F7] text-white font-medium rounded-full px-6 py-3.5 hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] active:scale-95 transition-all duration-300 group cursor-pointer"
               >
                 <span>Download Resume</span>
